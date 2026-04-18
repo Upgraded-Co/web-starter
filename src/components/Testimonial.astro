@@ -1,0 +1,21 @@
+---
+interface Props {
+  quote: string;
+  name: string;
+  role: string;
+  company: string;
+}
+
+const { quote, name, role, company } = Astro.props;
+---
+
+<figure class="bg-surface border border-mist p-8 md:p-10 flex flex-col h-full">
+  <svg class="w-8 h-8 text-accent mb-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M7.17 6A5.17 5.17 0 0 0 2 11.17v6.66A2.17 2.17 0 0 0 4.17 20h3.66A2.17 2.17 0 0 0 10 17.83V13H6v-1.83A1.17 1.17 0 0 1 7.17 10h.33V6h-.33Zm10 0A5.17 5.17 0 0 0 12 11.17v6.66A2.17 2.17 0 0 0 14.17 20h3.66A2.17 2.17 0 0 0 20 17.83V13h-4v-1.83A1.17 1.17 0 0 1 17.17 10h.33V6h-.33Z"/>
+  </svg>
+  <blockquote class="text-lg leading-relaxed text-ink/85 flex-grow">{quote}</blockquote>
+  <figcaption class="mt-6 pt-6 border-t border-mist">
+    <p class="font-semibold text-ink">{name}</p>
+    <p class="text-sm text-muted">{role}, {company}</p>
+  </figcaption>
+</figure>

@@ -1,0 +1,339 @@
+---
+// Design system playground. Not linked from production nav, noindexed, and
+// excluded from the sitemap. Swap theme presets live via the top bar and see
+// how every section responds.
+//
+// To add a preset: add it to src/data/theme.mjs and mirror the CSS vars in
+// src/styles/global.css. It will appear here automatically.
+
+import '@/styles/global.css';
+import { presets } from '@/data/theme.mjs';
+import { site } from '@/data/site';
+import { services } from '@/data/services';
+
+const presetList = Object.values(presets);
+
+// Collect the font imports for every preset so switching doesn't require a
+// reload to fetch a missing family. This page is dev-only, so the extra
+// payload is fine.
+const fontImports = [...new Set(presetList.map((p) => p.fontImport))];
+---
+
+<!doctype html>
+<html lang="en-AU" data-theme="editorial">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Playground | Design system</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    {fontImports.map((href) => <link rel="stylesheet" href={href} />)}
+  </head>
+  <body class="bg-bg text-ink">
+    <!-- Sticky theme switcher -->
+    <div class="sticky top-0 z-50 border-b border-[rgb(var(--color-border))] bg-[rgb(var(--color-bg))]/95 backdrop-blur">
+      <div class="container-x flex flex-wrap items-center justify-between gap-3 py-3">
+        <div class="flex items-center gap-3">
+          <span class="font-button uppercase tracking-[0.14em] text-xs text-muted">Preset</span>
+          <div id="preset-switcher" class="flex flex-wrap items-center gap-2">
+            {presetList.map((p) => (
+              <button
+                type="button"
+                data-preset={p.slug}
+                class="preset-btn font-button uppercase tracking-[0.12em] text-xs px-3 py-2 border border-[rgb(var(--color-border))] transition hover:border-accent"
+              >
+                {p.name}
+              </button>
+            ))}
+          </div>
+        </div>
+        <p class="text-xs text-muted max-w-sm">
+          Dev-only. Changes apply in-browser. Set the active preset for production by editing <code class="font-mono text-[0.7rem]">src/data/theme.mjs</code>.
+        </p>
+      </div>
+    </div>
+
+    <!-- Intro -->
+    <section class="section">
+      <div class="container-x">
+        <p class="eyebrow mb-4">Design system / playground</p>
+        <h1 class="max-w-4xl">Design system. One config, many brands.</h1>
+        <p class="mt-6 max-w-2xl prose-u">
+          <span>Every component on this page reads from a single theme file.</span>
+          <span>Swap the preset in the bar above to see the whole system re-skin.</span>
+          <span>When you find a direction that works, set it as the active theme and every page of the site follows.</span>
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#typography" class="btn-secondary text-xs">Typography</a>
+          <a href="#colours" class="btn-secondary text-xs">Colours</a>
+          <a href="#buttons" class="btn-secondary text-xs">Buttons</a>
+          <a href="#cards" class="btn-secondary text-xs">Cards</a>
+          <a href="#sections" class="btn-secondary text-xs">Sections</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Typography -->
+    <section id="typography" class="section border-t border-[rgb(var(--color-border))]">
+      <div class="container-x">
+        <p class="eyebrow mb-4">01 Typography</p>
+        <div class="grid lg:grid-cols-2 gap-10">
+          <div class="space-y-6">
+            <div>
+              <p class="eyebrow mb-2">H1 Display</p>
+              <h1>A display headline that stretches across two lines to show the ratio.</h1>
+            </div>
+            <div>
+              <p class="eyebrow mb-2">H2 Section head</p>
+              <h2>Section heading with a second clause.</h2>
+            </div>
+            <div>
+              <p class="eyebrow mb-2">H3 Sub-section</p>
+              <h3>A short sub-section heading.</h3>
+            </div>
+            <div>
+              <p class="eyebrow mb-2">H4 Minor head</p>
+              <h4>Minor heading label</h4>
+            </div>
+          </div>
+          <div class="space-y-6">
+            <div>
+              <p class="eyebrow mb-2">Eyebrow label</p>
+              <p class="eyebrow">Eyebrow Label. Uppercase Tracking.</p>
+            </div>
+            <div>
+              <p class="eyebrow mb-2">Body, prose-u</p>
+              <div class="prose-u">
+                <p>This is placeholder body copy. Swap it with a short paragraph describing the studio or product. The prose-u utility gives it sensible line-height and spacing.</p>
+                <p>A second paragraph adds rhythm and lets you see how the type handles multiple blocks in a row.</p>
+              </div>
+            </div>
+            <div>
+              <p class="eyebrow mb-2">Body, default</p>
+              <p>Default body paragraph. Use this for anywhere you want standard leading and no prose spacing between sibling elements.</p>
+            </div>
+            <div>
+              <p class="eyebrow mb-2">Mono</p>
+              <p class="font-mono text-sm">/service/service-one</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Colours -->
+    <section id="colours" class="section border-t border-[rgb(var(--color-border))]">
+      <div class="container-x">
+        <p class="eyebrow mb-4">02 Colours</p>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div class="aspect-square border border-[rgb(var(--color-border))] bg-bg relative">
+            <div class="absolute inset-x-0 bottom-0 p-3 bg-[rgb(var(--color-bg))]/90 backdrop-blur border-t border-[rgb(var(--color-border))]">
+              <p class="text-xs font-semibold text-ink">bg</p>
+              <p class="text-[10px] text-muted font-mono">--color-bg</p>
+            </div>
+          </div>
+          <div class="aspect-square border border-[rgb(var(--color-border))] bg-surface relative">
+            <div class="absolute inset-x-0 bottom-0 p-3 bg-[rgb(var(--color-bg))]/90 backdrop-blur border-t border-[rgb(var(--color-border))]">
+              <p class="text-xs font-semibold text-ink">surface</p>
+              <p class="text-[10px] text-muted font-mono">--color-surface</p>
+            </div>
+          </div>
+          <div class="aspect-square border border-[rgb(var(--color-border))] bg-surface-alt relative">
+            <div class="absolute inset-x-0 bottom-0 p-3 bg-[rgb(var(--color-bg))]/90 backdrop-blur border-t border-[rgb(var(--color-border))]">
+              <p class="text-xs font-semibold text-ink">surface-alt</p>
+              <p class="text-[10px] text-muted font-mono">--color-surface-alt</p>
+            </div>
+          </div>
+          <div class="aspect-square bg-ink relative">
+            <div class="absolute inset-x-0 bottom-0 p-3 bg-[rgb(var(--color-invert-bg))]/90 backdrop-blur">
+              <p class="text-xs font-semibold text-bone">ink</p>
+              <p class="text-[10px] text-bone/60 font-mono">--color-ink</p>
+            </div>
+          </div>
+          <div class="aspect-square bg-accent relative">
+            <div class="absolute inset-x-0 bottom-0 p-3 bg-[rgb(var(--color-accent))]/80 backdrop-blur">
+              <p class="text-xs font-semibold text-accent-ink">accent</p>
+              <p class="text-[10px] text-accent-ink/70 font-mono">--color-accent</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buttons -->
+    <section id="buttons" class="section border-t border-[rgb(var(--color-border))]">
+      <div class="container-x">
+        <p class="eyebrow mb-4">03 Buttons and links</p>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="space-y-4">
+            <p class="eyebrow">Primary</p>
+            <a href="#" class="btn-primary">Get an estimate</a>
+          </div>
+          <div class="space-y-4">
+            <p class="eyebrow">Secondary</p>
+            <a href="#" class="btn-secondary">Book a call</a>
+          </div>
+          <div class="space-y-4 p-6 bg-ink">
+            <p class="eyebrow text-bone/60">Ghost (on dark)</p>
+            <a href="#" class="btn-ghost">View services</a>
+          </div>
+        </div>
+        <div class="mt-10 grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <p class="eyebrow mb-3">Text link</p>
+            <p>Start with a <a href="#" class="underline">free discovery call</a> or read more in our <a href="#" class="underline">services guide</a>.</p>
+          </div>
+          <div>
+            <p class="eyebrow mb-3">Hover state</p>
+            <p>Hover any link. Default colour is ink, hover shifts to accent.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cards -->
+    <section id="cards" class="section border-t border-[rgb(var(--color-border))] bg-surface">
+      <div class="container-x">
+        <p class="eyebrow mb-4">04 Cards</p>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {services.slice(0, 3).map((s) => (
+            <article class="bg-bg border border-[rgb(var(--color-border))] p-8 md:p-10 flex flex-col h-full transition hover:border-accent" style="border-radius: var(--radius-lg)">
+              <p class="eyebrow">{s.tagline}</p>
+              <h3 class="mt-3">{s.title}</h3>
+              <p class="mt-4 text-ink/80">{s.description}</p>
+              <div class="mt-6 pt-6 border-t border-[rgb(var(--color-border))]">
+                <p class="text-xs uppercase tracking-wider text-muted mb-2">Best for</p>
+                <p class="text-sm text-ink/75">{s.bestFor}</p>
+              </div>
+              <div class="mt-8 flex items-center justify-between gap-4">
+                {s.price && <span class="text-sm font-semibold text-ink">{s.price}</span>}
+                <a href={s.href} class="btn-secondary text-xs px-4 py-2 ml-auto">Explore more</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonial -->
+    <section class="section border-t border-[rgb(var(--color-border))]">
+      <div class="container-x">
+        <p class="eyebrow mb-4">05 Testimonial</p>
+        <div class="grid md:grid-cols-3 gap-6">
+          {site.testimonials.map((t) => (
+            <figure class="bg-surface border border-[rgb(var(--color-border))] p-8 md:p-10 flex flex-col h-full" style="border-radius: var(--radius-lg)">
+              <svg class="w-8 h-8 text-accent mb-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M7.17 6A5.17 5.17 0 0 0 2 11.17v6.66A2.17 2.17 0 0 0 4.17 20h3.66A2.17 2.17 0 0 0 10 17.83V13H6v-1.83A1.17 1.17 0 0 1 7.17 10h.33V6h-.33Zm10 0A5.17 5.17 0 0 0 12 11.17v6.66A2.17 2.17 0 0 0 14.17 20h3.66A2.17 2.17 0 0 0 20 17.83V13h-4v-1.83A1.17 1.17 0 0 1 17.17 10h.33V6h-.33Z"/>
+              </svg>
+              <blockquote class="text-lg leading-relaxed text-ink/85 flex-grow">{t.quote}</blockquote>
+              <figcaption class="mt-6 pt-6 border-t border-[rgb(var(--color-border))]">
+                <p class="font-semibold text-ink">{t.name}</p>
+                <p class="text-sm text-muted">{t.role}, {t.company}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Inverted CTA -->
+    <section id="sections" class="section bg-invert-bg text-invert-ink border-t border-[rgb(var(--color-border))]">
+      <div class="container-x text-center">
+        <p class="eyebrow text-invert-ink/60 mb-4">06 Inverted section</p>
+        <h2 class="text-invert-ink">An inverted CTA block. Good for section breaks and footers.</h2>
+        <p class="mt-4 max-w-2xl mx-auto text-lg" style="color: rgb(var(--color-invert-ink) / 0.8)">Short supporting line. Enough copy to give the section weight without repeating the heading.</p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <a href="#" class="btn-ghost">Primary action</a>
+          <a href="#" class="btn-ghost">Secondary action</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats / hero variant -->
+    <section class="section border-t border-[rgb(var(--color-border))]">
+      <div class="container-x">
+        <p class="eyebrow mb-4">07 Stat strip</p>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div class="border-t-2 border-accent pt-4">
+            <p class="text-4xl md:text-5xl font-display font-semibold text-ink">00+</p>
+            <p class="mt-2 text-sm text-muted">Stat one label</p>
+          </div>
+          <div class="border-t-2 border-accent pt-4">
+            <p class="text-4xl md:text-5xl font-display font-semibold text-ink">00%</p>
+            <p class="mt-2 text-sm text-muted">Stat two label</p>
+          </div>
+          <div class="border-t-2 border-accent pt-4">
+            <p class="text-4xl md:text-5xl font-display font-semibold text-ink">0/0</p>
+            <p class="mt-2 text-sm text-muted">Stat three label</p>
+          </div>
+          <div class="border-t-2 border-accent pt-4">
+            <p class="text-4xl md:text-5xl font-display font-semibold text-ink">00+</p>
+            <p class="mt-2 text-sm text-muted">Stat four label</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Radii and spacing -->
+    <section class="section border-t border-[rgb(var(--color-border))] bg-surface">
+      <div class="container-x">
+        <p class="eyebrow mb-4">08 Radii and surfaces</p>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="aspect-video bg-bg border border-[rgb(var(--color-border))] flex items-center justify-center" style="border-radius: var(--radius-sm)">
+            <p class="text-xs text-muted font-mono">radius-sm</p>
+          </div>
+          <div class="aspect-video bg-bg border border-[rgb(var(--color-border))] flex items-center justify-center" style="border-radius: var(--radius-md)">
+            <p class="text-xs text-muted font-mono">radius-md</p>
+          </div>
+          <div class="aspect-video bg-bg border border-[rgb(var(--color-border))] flex items-center justify-center" style="border-radius: var(--radius-lg)">
+            <p class="text-xs text-muted font-mono">radius-lg</p>
+          </div>
+          <div class="aspect-video bg-bg border border-[rgb(var(--color-border))] flex items-center justify-center" style="border-radius: var(--radius-pill); aspect-ratio: 3/1;">
+            <p class="text-xs text-muted font-mono">radius-pill</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="border-t border-[rgb(var(--color-border))] py-8">
+      <div class="container-x flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
+        <p>Playground / design system</p>
+        <p class="font-mono">src/pages/playground.astro</p>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        const html = document.documentElement;
+        const params = new URLSearchParams(location.search);
+        const stored = localStorage.getItem('playground-theme');
+        const initial = params.get('theme') || stored || 'editorial';
+        html.setAttribute('data-theme', initial);
+
+        const syncButtons = () => {
+          const active = html.getAttribute('data-theme');
+          document.querySelectorAll('.preset-btn').forEach((btn) => {
+            const isActive = btn.dataset.preset === active;
+            btn.classList.toggle('bg-ink', isActive);
+            btn.classList.toggle('text-bone', isActive);
+            btn.classList.toggle('border-ink', isActive);
+          });
+        };
+        syncButtons();
+
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const next = btn.dataset.preset;
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('playground-theme', next);
+            const url = new URL(location.href);
+            url.searchParams.set('theme', next);
+            history.replaceState(null, '', url);
+            syncButtons();
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,128 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Section from '@/components/Section.astro';
+import ServiceCard from '@/components/ServiceCard.astro';
+import CTASection from '@/components/CTASection.astro';
+import { site } from '@/data/site';
+import { services } from '@/data/services';
+
+const title = `About ${site.name}`;
+const description = `A short description of the studio, the people behind it, and what clients can expect.`;
+
+const values = [
+  {
+    name: 'Value one',
+    body:
+      'A short paragraph explaining this value and what it looks like in practice. Be specific so it doesn’t read as filler.',
+  },
+  {
+    name: 'Value two',
+    body:
+      'A second value, written in the same shape. Three values is a good default for the grid below.',
+  },
+  {
+    name: 'Value three',
+    body:
+      'A third value. Swap or add more freely; the grid will reflow to match.',
+  },
+];
+---
+
+<Layout title={title} description={description}>
+  <Section tone="bg">
+    <div class="max-w-3xl">
+      <p class="eyebrow mb-4">About</p>
+      <h1>About {site.name}.</h1>
+      <p class="mt-6 text-lg md:text-xl text-ink/80">
+        A one-sentence introduction that captures who the studio is and what it does. Keep it sharper than the home page hero.
+      </p>
+    </div>
+  </Section>
+
+  <Section tone="surface">
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
+      <div>
+        <h2>A section headline that sets up the story.</h2>
+      </div>
+      <div class="prose-u">
+        <p>A paragraph introducing the studio in more depth. What it does, who it does it for, and what approach it takes.</p>
+        <p>A second paragraph on philosophy or method. Specific beats general. Name concrete things: the tools, the process, the outcomes.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="surface-alt">
+    <div class="max-w-3xl">
+      <p class="eyebrow mb-4">Values</p>
+      <h2>Three words that describe how you work.</h2>
+      <p class="mt-6 text-lg text-ink/80">
+        A short paragraph expanding on those three words. This is where the studio’s point of view shows up. Say what you stand for and what you won’t do.
+      </p>
+    </div>
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+      {values.map((v) => (
+        <article class="bg-surface border border-mist p-8">
+          <h3 class="text-xl">{v.name}</h3>
+          <p class="mt-3 text-ink/80">{v.body}</p>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <Section tone="surface">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <p class="eyebrow mb-4">How we work</p>
+        <h2>A short statement about approach or craft.</h2>
+      </div>
+      <div class="prose-u">
+        <p>A paragraph or two on process, tooling, or the kind of thinking that goes into the work. This is a good place for credibility signals: years of experience, types of clients, notable outcomes.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="invert">
+    <div class="max-w-4xl">
+      <p class="eyebrow mb-4 text-invert-ink/60">Mission</p>
+      <h2 class="text-invert-ink">
+        A mission statement. One clear sentence about the change the studio is trying to make for its clients.
+      </h2>
+      <p class="mt-6 text-lg text-invert-ink/80">
+        A supporting paragraph. Keep it grounded and specific; avoid abstract marketing language.
+      </p>
+    </div>
+  </Section>
+
+  <Section tone="bg">
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
+      <div>
+        <h2>The story behind {site.name}.</h2>
+      </div>
+      <div class="prose-u">
+        <p>A paragraph introducing the founder or team: background, what they did before, why they started the studio. This is where personality can come through.</p>
+        <div class="mt-6 pt-6 border-t border-mist">
+          <p class="font-semibold text-ink">{site.founder}</p>
+          <p class="text-sm text-muted">Founder</p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="surface">
+    <div class="max-w-3xl">
+      <h2>Services</h2>
+      <p class="mt-6 text-lg text-ink/80">
+        A short intro to the services index, pulled automatically from src/data/services.ts.
+      </p>
+    </div>
+    <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {services.map((s) => <ServiceCard service={s} />)}
+    </div>
+  </Section>
+
+  <CTASection
+    tone="invert"
+    eyebrow="Start here"
+    heading="A closing headline that invites the next step."
+  />
+</Layout>

@@ -1,0 +1,97 @@
+---
+/**
+ * Example of a second, industry-specific estimate form.
+ *
+ * Keep this as a template for niche landing-page forms (trade, medical,
+ * hospitality, etc.), or delete the file if the site only needs one
+ * estimate form. The main estimate form lives at /project-estimate.
+ */
+import Layout from '@/layouts/Layout.astro';
+import Section from '@/components/Section.astro';
+import { site } from '@/data/site';
+
+const title = `Industry estimate | ${site.name}`;
+const description =
+  'A short, industry-specific estimate form. Rename this file and customise the fields to suit a particular audience or niche.';
+---
+
+<Layout title={title} description={description}>
+  <Section tone="bg">
+    <div class="max-w-3xl">
+      <p class="eyebrow mb-4">Industry estimate</p>
+      <h1>A focused estimate form for one audience.</h1>
+      <p class="mt-6 text-lg text-ink/80">
+        Use this page as a template for a niche landing form targeting one industry or audience. Tailor the fields below to match.
+      </p>
+    </div>
+
+    <form
+      name="industry-estimate"
+      method="POST"
+      action="/thank-you"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      class="mt-10 bg-surface border border-mist p-8 md:p-10 space-y-6 max-w-3xl"
+    >
+      <input type="hidden" name="form-name" value="industry-estimate" />
+      <p class="hidden"><label>Don\u2019t fill this out: <input name="bot-field" /></label></p>
+
+      <div class="grid md:grid-cols-2 gap-5">
+        <label class="block">
+          <span class="text-sm font-medium text-ink">Your name</span>
+          <input required type="text" name="name" class="mt-2 w-full border border-mist px-4 py-3 focus:outline-none focus:border-accent" />
+        </label>
+        <label class="block">
+          <span class="text-sm font-medium text-ink">Business name</span>
+          <input required type="text" name="business" class="mt-2 w-full border border-mist px-4 py-3 focus:outline-none focus:border-accent" />
+        </label>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5">
+        <label class="block">
+          <span class="text-sm font-medium text-ink">Email</span>
+          <input required type="email" name="email" class="mt-2 w-full border border-mist px-4 py-3 focus:outline-none focus:border-accent" />
+        </label>
+        <label class="block">
+          <span class="text-sm font-medium text-ink">Phone</span>
+          <input type="tel" name="phone" class="mt-2 w-full border border-mist px-4 py-3 focus:outline-none focus:border-accent" />
+        </label>
+      </div>
+
+      <label class="block">
+        <span class="text-sm font-medium text-ink">Industry or trade</span>
+        <input required type="text" name="industry" placeholder="e.g. Plumber, Cafe, Clinic" class="mt-2 w-full border border-mist px-4 py-3 focus:outline-none focus:border-accent" />
+      </label>
+
+      <label class="block">
+        <span class="text-sm font-medium text-ink">Service area</span>
+        <input type="text" name="area" placeholder="e.g. City and surrounding suburbs" class="mt-2 w-full border border-mist px-4 py-3 focus:outline-none focus:border-accent" />
+      </label>
+
+      <fieldset class="space-y-3">
+        <legend class="text-sm font-semibold text-ink">What do you need?</legend>
+        <div class="grid md:grid-cols-2 gap-3">
+          <label class="border border-mist p-4 flex items-center gap-3 cursor-pointer hover:border-accent">
+            <input type="checkbox" name="needs" value="new-site" /><span>Brand new website</span>
+          </label>
+          <label class="border border-mist p-4 flex items-center gap-3 cursor-pointer hover:border-accent">
+            <input type="checkbox" name="needs" value="replace" /><span>Replace an old site</span>
+          </label>
+          <label class="border border-mist p-4 flex items-center gap-3 cursor-pointer hover:border-accent">
+            <input type="checkbox" name="needs" value="local-seo" /><span>Local SEO and ranking</span>
+          </label>
+          <label class="border border-mist p-4 flex items-center gap-3 cursor-pointer hover:border-accent">
+            <input type="checkbox" name="needs" value="bookings" /><span>Online enquiries and bookings</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <label class="block">
+        <span class="text-sm font-medium text-ink">Anything else we should know?</span>
+        <textarea name="notes" rows="4" class="mt-2 w-full border border-mist px-4 py-3 focus:outline-none focus:border-accent"></textarea>
+      </label>
+
+      <button type="submit" class="btn-primary">Request an estimate</button>
+    </form>
+  </Section>
+</Layout>

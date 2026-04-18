@@ -1,0 +1,56 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Section from '@/components/Section.astro';
+import { site } from '@/data/site';
+
+const title = `Privacy Policy | ${site.name}`;
+const description = `How ${site.name} collects, uses, and protects the information of people who visit our site or get in touch.`;
+const updated = 'Month Year';
+---
+
+<Layout title={title} description={description}>
+  <Section tone="bg">
+    <div class="max-w-3xl">
+      <p class="eyebrow mb-4">Privacy</p>
+      <h1>Privacy Policy</h1>
+      <p class="mt-4 text-muted">Last updated: {updated}</p>
+
+      <div class="mt-10 space-y-8 text-ink/85">
+        <section>
+          <h2 class="text-2xl mb-3">Who we are</h2>
+          <p>{site.legalName} (trading as {site.name}) is a web design studio based at {site.address.street}, {site.address.suburb}, {site.address.state} {site.address.postcode}. You can contact us at <a href={`mailto:${site.email}`} class="underline">{site.email}</a>.</p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl mb-3">What information we collect</h2>
+          <p>When you contact us through a form on this website, we collect the information you submit, such as your name, email, phone number, business name, and any project details you share. We also collect standard server and analytics information (for example, the pages you visit and approximate location) to understand how the site is being used.</p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl mb-3">How we use your information</h2>
+          <p>We use the information you give us to reply to your enquiry, to prepare a proposal, or to deliver services you have engaged us for. We use analytics information to improve the site. We do not sell your information to anyone.</p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl mb-3">Who we share information with</h2>
+          <p>We use a small set of trusted service providers to run this site and our business, including our hosting provider and email platform. These providers only process data on our behalf and under contract. We may also share information where required by law.</p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl mb-3">How long we keep it</h2>
+          <p>We keep enquiry information for as long as we need it to respond to you and to maintain business records as required by Australian law. You can ask us to delete information we hold about you at any time.</p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl mb-3">Your rights</h2>
+          <p>Under the Australian Privacy Principles you have the right to ask for a copy of the personal information we hold about you, to have it corrected if it is wrong, and to ask us to delete it. Email <a href={`mailto:${site.email}`} class="underline">{site.email}</a> and we will respond within a reasonable time.</p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl mb-3">Changes to this policy</h2>
+          <p>We may update this policy from time to time. The latest version is always the version published on this page.</p>
+        </section>
+      </div>
+    </div>
+  </Section>
+</Layout>

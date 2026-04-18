@@ -1,0 +1,62 @@
+---
+import { site } from '@/data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-ink text-bone mt-24">
+  <div class="container-x py-16 md:py-20">
+    <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <a href="/" class="inline-block no-underline text-bone" aria-label={`${site.name} home`}>
+          <span class="font-display text-2xl font-bold tracking-tight">{site.name}<span class="text-accent">.</span></span>
+        </a>
+        <p class="mt-4 text-bone/70 max-w-sm">
+          {site.description}
+        </p>
+        <div class="mt-6 space-y-1 text-sm text-bone/80">
+          <p><a href={`tel:${site.phone.replace(/\s/g, '')}`} class="text-bone/80 hover:text-accent no-underline">{site.phone}</a></p>
+          <p><a href={`mailto:${site.email}`} class="text-bone/80 hover:text-accent no-underline">{site.email}</a></p>
+          <p>{site.address.street},</p>
+          <p>{site.address.suburb}, {site.address.state}</p>
+          <p class="pt-2 text-bone/60">{site.hours}</p>
+        </div>
+      </div>
+
+      <nav aria-label="Footer site links">
+        <h5 class="text-bone font-button uppercase tracking-[0.14em] text-xs mb-4">Site</h5>
+        <ul class="space-y-2">
+          {site.footer.site.map((link) => (
+            <li><a href={link.href} class="text-bone/70 hover:text-accent no-underline">{link.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav aria-label="Footer actions">
+        <h5 class="text-bone font-button uppercase tracking-[0.14em] text-xs mb-4">Start here</h5>
+        <ul class="space-y-2">
+          {site.footer.actions.map((link) => (
+            <li><a href={link.href} class="text-bone/70 hover:text-accent no-underline">{link.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav aria-label="Footer legal">
+        <h5 class="text-bone font-button uppercase tracking-[0.14em] text-xs mb-4">Legal</h5>
+        <ul class="space-y-2">
+          {site.footer.legal.map((link) => (
+            <li><a href={link.href} class="text-bone/70 hover:text-accent no-underline">{link.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="mt-16 pt-8 border-t border-bone/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-sm text-bone/60">
+      <p>© {year} {site.legalName}. All rights reserved.</p>
+      {site.googleReviewUrl && (
+        <a href={site.googleReviewUrl} target="_blank" rel="noopener" class="text-bone/60 hover:text-accent no-underline">
+          Read our Google Reviews
+        </a>
+      )}
+    </div>
+  </div>
+</footer>

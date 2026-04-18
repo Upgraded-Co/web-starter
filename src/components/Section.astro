@@ -1,0 +1,23 @@
+---
+interface Props {
+  id?: string;
+  tone?: 'bg' | 'invert' | 'surface' | 'surface-alt';
+  padded?: boolean;
+  class?: string;
+}
+
+const { id, tone = 'bg', padded = true, class: className = '' } = Astro.props;
+
+const toneClass = {
+  bg: 'bg-bg text-ink',
+  invert: 'bg-invert-bg text-invert-ink',
+  surface: 'bg-surface text-ink',
+  'surface-alt': 'bg-surface-alt text-ink',
+}[tone];
+---
+
+<section id={id} class:list={[toneClass, padded ? 'section' : '', className]}>
+  <div class="container-x">
+    <slot />
+  </div>
+</section>

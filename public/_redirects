@@ -1,0 +1,7 @@
+# Netlify redirects.
+#
+# Use this file to redirect old URLs to new ones. Example syntax:
+#
+# /old-path   /new-path   301
+#
+# Delete this placeholder and add redirects as needed for the project.

@@ -1,0 +1,56 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Section from '@/components/Section.astro';
+import { site } from '@/data/site';
+
+const title = `Terms and Conditions | ${site.name}`;
+const description = `The terms that apply when you use the ${site.name} website or engage ${site.name} for services.`;
+const updated = 'Month Year';
+---
+
+<Layout title={title} description={description}>
+  <Section tone="bg">
+    <div class="max-w-3xl">
+      <p class="eyebrow mb-4">Terms</p>
+      <h1>Terms and Conditions</h1>
+      <p class="mt-4 text-muted">Last updated: {updated}</p>
+
+      <div class="mt-10 space-y-8 text-ink/85">
+        <section>
+          <h2 class="text-2xl mb-3">About these terms</h2>
+          <p>These terms apply when you use the {site.url} website. Separate written engagement terms apply when you engage {site.legalName} to deliver services. Where the engagement terms and these website terms conflict, the engagement terms prevail for that engagement.</p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl mb-3">Use of the website</h2>
+          <p>You may use this website for lawful purposes only. You must not use it in a way that damages, disables, or interferes with the site, or attempt to gain unauthorised access to any part of it or any connected system.</p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl mb-3">Intellectual property</h2>
+          <p>All content on this website, including copy, layout, graphics, and code, is owned by {site.legalName} or used with permission, and is protected by Australian and international copyright laws. You may not reproduce, republish, or redistribute any part of the site without our written permission.</p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl mb-3">Accuracy of information</h2>
+          <p>We take reasonable care to keep information on this site accurate and up to date, but we do not warrant that it is free from errors. Pricing, availability, and scope information on the site is indicative. The binding position is whatever is set out in the written proposal and engagement terms we send you.</p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl mb-3">Liability</h2>
+          <p>To the extent permitted by law, {site.legalName} is not liable for any indirect, consequential, or special loss arising from your use of this website. Nothing in these terms excludes any consumer guarantees you have under the Australian Consumer Law that cannot be excluded.</p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl mb-3">Governing law</h2>
+          <p>These terms are governed by the laws of the state and country set in the site configuration. Update the governing-law paragraph here to match the jurisdiction of the operating entity.</p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl mb-3">Contact</h2>
+          <p>For questions about these terms, contact <a href={`mailto:${site.email}`} class="underline">{site.email}</a>.</p>
+        </section>
+      </div>
+    </div>
+  </Section>
+</Layout>

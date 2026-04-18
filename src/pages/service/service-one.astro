@@ -1,0 +1,79 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Section from '@/components/Section.astro';
+import CTASection from '@/components/CTASection.astro';
+import { site } from '@/data/site';
+import { services } from '@/data/services';
+
+// This page maps to one entry in src/data/services.ts by slug. Change the
+// slug string below if you rename this file.
+const slug = 'service-one';
+const service = services.find((s) => s.slug === slug)!;
+
+const title = `${service.title} | ${site.name}`;
+const description = service.description;
+
+// Swap these generic inclusions for the real deliverables of this service.
+const inclusions = [
+  'Inclusion one',
+  'Inclusion two',
+  'Inclusion three',
+  'Inclusion four',
+  'Inclusion five',
+  'Inclusion six',
+];
+---
+
+<Layout title={title} description={description}>
+  <Section tone="bg">
+    <div class="max-w-3xl">
+      <p class="eyebrow mb-4">Services</p>
+      <h1>{service.title}.</h1>
+      <p class="mt-6 text-lg md:text-xl text-ink/80">
+        {service.tagline}
+      </p>
+      {service.price && <p class="mt-4 font-semibold">{service.price}</p>}
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="/project-estimate" class="btn-primary">Get an estimate</a>
+        <a href="/contact-us" class="btn-secondary">Book a call</a>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="surface">
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
+      <div>
+        <h2>What this is.</h2>
+      </div>
+      <div class="prose-u">
+        <p>{service.description}</p>
+        <p>A second paragraph that goes deeper: process, tooling, or the kind of thinking that distinguishes this service from a commoditised version of the same thing.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="surface-alt">
+    <h2>What's included.</h2>
+    <ul class="mt-8 grid md:grid-cols-2 gap-4">
+      {inclusions.map((item) => (
+        <li class="bg-surface border border-mist p-6 flex gap-3 items-start">
+          <svg class="w-5 h-5 text-accent mt-1 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd"/>
+          </svg>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section tone="surface">
+    <div class="max-w-3xl">
+      <h2>Who it's for.</h2>
+      <p class="mt-6 text-lg text-ink/80">
+        {service.bestFor}
+      </p>
+    </div>
+  </Section>
+
+  <CTASection tone="invert" heading="Ready to start?" primaryLabel="Get an estimate" />
+</Layout>

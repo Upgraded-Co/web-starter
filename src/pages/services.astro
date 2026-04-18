@@ -1,0 +1,83 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Section from '@/components/Section.astro';
+import ServiceCard from '@/components/ServiceCard.astro';
+import CTASection from '@/components/CTASection.astro';
+import { site } from '@/data/site';
+import { services } from '@/data/services';
+
+const title = `Services | ${site.name}`;
+const description = `An overview of the services offered by ${site.name}, with starting prices and the kinds of clients each one suits.`;
+
+// Optional: highlight one service as the featured offering at the top of the
+// page. Change the slug to pick a different one, or remove the featured block.
+const featured = services[0];
+const inclusions = [
+  'Inclusion one',
+  'Inclusion two',
+  'Inclusion three',
+  'Inclusion four',
+  'Inclusion five',
+  'Inclusion six',
+];
+---
+
+<Layout title={title} description={description}>
+  <Section tone="bg">
+    <div class="max-w-3xl">
+      <p class="eyebrow mb-4">Services</p>
+      <h1>Services.</h1>
+      <p class="mt-6 text-lg md:text-xl text-ink/80">
+        A short intro to the services page. One or two sentences that frame how the offering fits together.
+      </p>
+    </div>
+  </Section>
+
+  {featured && (
+    <Section tone="surface">
+      <div class="grid lg:grid-cols-2 gap-12 items-start bg-surface p-8 md:p-14">
+        <div>
+          <p class="eyebrow mb-4">Featured service</p>
+          <h2>{featured.title}.</h2>
+          <p class="mt-4 text-lg text-ink/80">
+            {featured.description}
+          </p>
+          {featured.price && <p class="mt-4 font-semibold">{featured.price}</p>}
+          <a href="/contact-us" class="btn-primary mt-6">Book a call</a>
+        </div>
+        <div>
+          <p class="eyebrow mb-4">What’s included</p>
+          <ul class="space-y-3">
+            {inclusions.map((item) => (
+              <li class="flex gap-3">
+                <svg class="w-5 h-5 text-accent flex-shrink-0 mt-1" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd"/>
+                </svg>
+                <span class="text-ink/85">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </Section>
+  )}
+
+  <Section tone="bg">
+    <div class="max-w-3xl">
+      <h2>Choose where to start.</h2>
+      <p class="mt-6 text-lg text-ink/80">
+        A short sentence explaining how a client might pick a starting point. Guide them rather than leaving them to work it out.
+      </p>
+    </div>
+    <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {services.map((s) => <ServiceCard service={s} />)}
+    </div>
+  </Section>
+
+  <CTASection
+    tone="invert"
+    eyebrow="Start here"
+    heading="Not sure where to start?"
+    body="Book a quick call and we’ll confirm fit, scope, and next steps together."
+  />
+</Layout>

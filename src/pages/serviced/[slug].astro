@@ -1,0 +1,203 @@
+---
+/**
+ * Dynamic location landing page.
+ *
+ * Generates one SEO-focused landing page per entry in src/data/locations.ts.
+ * Useful for local-service businesses that want to rank in multiple cities
+ * or suburbs without handwriting a page for each. The scaffold below is
+ * generic; rewrite the copy to match the studio, industry, and audience.
+ *
+ * If the site doesn't need location pages, leave `locations` empty. Astro
+ * will simply skip generating anything from this route.
+ */
+import Layout from '@/layouts/Layout.astro';
+import Section from '@/components/Section.astro';
+import Testimonial from '@/components/Testimonial.astro';
+import CTASection from '@/components/CTASection.astro';
+import { locations } from '@/data/locations';
+import { services } from '@/data/services';
+import { site } from '@/data/site';
+
+export async function getStaticPaths() {
+  return locations.map((loc) => ({
+    params: { slug: loc.slug },
+    props: { location: loc },
+  }));
+}
+
+const { location } = Astro.props;
+const { city, state } = location;
+
+const title = `${city} | ${site.name}`;
+const description = `A local landing page for ${site.name} in ${city}, ${state}.`;
+
+const pillars = [
+  'Value one',
+  'Value two',
+  'Value three',
+  'Value four',
+  'Value five',
+];
+
+const tailored = [
+  {
+    heading: `Service angle one in ${city}`,
+    body: `A paragraph describing how the first service applies to businesses in ${city}. Keep it local and specific.`,
+  },
+  {
+    heading: `Service angle two in ${city}`,
+    body: `A paragraph for the second service angle. Lead with the outcome the client cares about.`,
+  },
+  {
+    heading: `Service angle three in ${city}`,
+    body: `A paragraph for the third service angle. Mention proof points or local references if you have them.`,
+  },
+];
+
+const whyPoints = [
+  `Local expertise: A short sentence about your experience in ${city}.`,
+  `Speed and performance: A short sentence about how you deliver fast results.`,
+  `Scalable solutions: A short sentence about how the work grows with the client.`,
+  `Results driven: A short sentence about focusing on outcomes, not outputs.`,
+  `No-nonsense approach: A short sentence about straightforward pricing and support.`,
+];
+
+const localBusiness = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: `${site.name} ${city}`,
+  url: `${site.url}/serviced/${location.slug}`,
+  email: site.email,
+  telephone: site.phone,
+  areaServed: { '@type': 'Place', name: `${city}, ${state}` },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: site.address.suburb,
+    addressRegion: site.address.state,
+    postalCode: site.address.postcode,
+    addressCountry: site.address.country,
+  },
+  priceRange: '$$',
+};
+---
+
+<Layout title={title} description={description} structuredData={localBusiness}>
+  <Section tone="bg">
+    <div class="max-w-4xl">
+      <p class="eyebrow mb-4">{city}, {state}</p>
+      <h1>Serving {city} businesses.</h1>
+      <p class="mt-6 text-lg md:text-xl text-ink/80">
+        A strong opening line that speaks directly to a local audience.
+      </p>
+      <p class="mt-4 text-lg text-ink/75">
+        A short follow-up sentence that frames the offer for {city}.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="/project-estimate" class="btn-primary">Get a quote</a>
+        <a href="/contact-us" class="btn-secondary">Contact us</a>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="surface">
+    <div class="max-w-4xl">
+      <h2>
+        A short statement about what the studio does and how it applies in {city}.
+      </h2>
+      <p class="mt-6 text-lg text-ink/80">
+        A supporting paragraph with more detail. Mention the tools, approach, or outcomes that distinguish the work.
+      </p>
+    </div>
+  </Section>
+
+  <Section tone="invert">
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+      {pillars.map((label) => (
+        <div class="bg-invert-ink/5 border border-invert-ink/10 p-6 text-center">
+          <p class="text-invert-ink font-semibold text-sm md:text-base">{label}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section tone="bg">
+    <div class="max-w-3xl">
+      <h2>Services tailored for {city} businesses.</h2>
+    </div>
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+      {tailored.map((card) => (
+        <article class="bg-surface border border-mist p-8">
+          <h3 class="text-xl">{card.heading}</h3>
+          <p class="mt-3 text-ink/80">{card.body}</p>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <Section tone="surface">
+    <div class="grid lg:grid-cols-2 gap-12">
+      <div>
+        <h2>Why {site.name} for {city}?</h2>
+      </div>
+      <ul class="space-y-5">
+        {whyPoints.map((point) => {
+          const [label, ...rest] = point.split(':');
+          const detail = rest.join(':').trim();
+          return (
+            <li class="flex gap-4">
+              <svg class="w-5 h-5 text-accent mt-1 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd"/>
+              </svg>
+              <p><span class="font-semibold">{label}:</span> <span class="text-ink/80">{detail}</span></p>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </Section>
+
+  <CTASection
+    tone="surface-alt"
+    eyebrow="Start here"
+    heading={`Ready to work with us in ${city}?`}
+    body={`Every engagement in ${city} is built around the outcomes that matter to your business.`}
+  />
+
+  <Section tone="surface">
+    <div class="max-w-3xl">
+      <p class="eyebrow mb-4">Services</p>
+      <h2>How we work with {city} businesses.</h2>
+    </div>
+    <div class="mt-12 space-y-4">
+      {services.map((s) => (
+        <details class="bg-surface p-6 md:p-8 group">
+          <summary class="flex items-center justify-between cursor-pointer list-none">
+            <h3 class="text-xl m-0">{s.title}</h3>
+            <span class="ml-4 text-accent text-2xl leading-none group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-4 text-ink/80">{s.description}</p>
+          <a href={s.href} class="mt-4 inline-block btn-secondary text-xs px-4 py-2">Learn more</a>
+        </details>
+      ))}
+    </div>
+  </Section>
+
+  <Section tone="surface-alt">
+    <div class="text-center max-w-3xl mx-auto">
+      <h2>A few words from our clients.</h2>
+    </div>
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+      {site.testimonials.map((t) => (
+        <Testimonial quote={t.quote} name={t.name} role={t.role} company={t.company} />
+      ))}
+    </div>
+  </Section>
+
+  <CTASection
+    tone="invert"
+    eyebrow="Start here"
+    heading={`Get an estimate for your ${city} project.`}
+    body="Answer a few quick questions and we'll come back with an indicative scope and price."
+    primaryLabel="Get an estimate"
+  />
+</Layout>

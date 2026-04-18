@@ -1,0 +1,74 @@
+---
+import { site } from '@/data/site';
+
+const pathname = Astro.url.pathname;
+
+function isActive(href: string): boolean {
+  if (href === '/') return pathname === '/';
+  return pathname === href || pathname.startsWith(href + '/');
+}
+---
+
+<header class="sticky top-0 z-40 bg-bg/90 backdrop-blur border-b border-mist">
+  <div class="container-x flex items-center justify-between h-16 md:h-20">
+    <a href="/" class="no-underline flex items-center gap-2" aria-label={`${site.name} home`}>
+      <span class="font-display text-xl md:text-2xl font-bold tracking-tight">{site.name}<span class="text-accent">.</span></span>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-8" aria-label="Primary">
+      {site.nav.map((item) => (
+        <a
+          href={item.href}
+          class:list={[
+            'font-button text-xs uppercase tracking-[0.14em] no-underline transition-colors',
+            isActive(item.href) ? 'text-accent' : 'text-ink hover:text-accent',
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+      <a href="/project-estimate" class="btn-primary text-xs px-5 py-2.5">Get an estimate</a>
+    </nav>
+
+    <button
+      id="nav-toggle"
+      class="lg:hidden inline-flex items-center justify-center w-10 h-10 border border-ink/20"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      aria-label="Toggle menu"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+    </button>
+  </div>
+
+  <div id="mobile-nav" class="hidden lg:hidden border-t border-mist bg-bg">
+    <nav class="container-x py-6 flex flex-col gap-4" aria-label="Mobile">
+      {site.nav.map((item) => (
+        <a
+          href={item.href}
+          class:list={[
+            'font-button text-sm uppercase tracking-[0.14em] no-underline py-2',
+            isActive(item.href) ? 'text-accent' : 'text-ink',
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+      <a href="/project-estimate" class="btn-primary mt-2">Get an estimate</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const menu = document.getElementById('mobile-nav');
+  toggle?.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    menu?.classList.toggle('hidden');
+  });
+</script>

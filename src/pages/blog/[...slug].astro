@@ -1,0 +1,61 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Section from '@/components/Section.astro';
+import CTASection from '@/components/CTASection.astro';
+import { getCollection, render } from 'astro:content';
+import { site } from '@/data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const dateFmt = new Intl.DateTimeFormat('en-AU', { year: 'numeric', month: 'long', day: 'numeric' });
+
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.publishDate.toISOString(),
+  dateModified: (post.data.updatedDate ?? post.data.publishDate).toISOString(),
+  author: { '@type': 'Person', name: post.data.author },
+};
+---
+
+<Layout title={`${post.data.title} | ${site.name} Blog`} description={post.data.description} structuredData={article}>
+  <Section tone="bg">
+    <div class="max-w-3xl">
+      <a href="/blog" class="text-sm text-muted hover:text-accent no-underline">← All posts</a>
+      <p class="eyebrow mt-6 mb-4">{dateFmt.format(post.data.publishDate)}</p>
+      <h1>{post.data.title}</h1>
+      <p class="mt-6 text-lg md:text-xl text-ink/80">{post.data.description}</p>
+      <p class="mt-6 text-sm text-muted">By {post.data.author}</p>
+    </div>
+  </Section>
+
+  <Section tone="surface">
+    <article class="mx-auto max-w-prose prose-article">
+      <Content />
+    </article>
+  </Section>
+
+  <CTASection tone="invert" heading="Enjoyed this? Let's talk about your site." />
+</Layout>
+
+<style is:global>
+  .prose-article h2 { @apply text-2xl md:text-3xl mt-10 mb-4 font-semibold; }
+  .prose-article h3 { @apply text-xl mt-8 mb-3 font-semibold; }
+  .prose-article p { @apply my-4 text-lg leading-relaxed text-ink/85; }
+  .prose-article ul { @apply my-4 pl-6 list-disc space-y-2; }
+  .prose-article ol { @apply my-4 pl-6 list-decimal space-y-2; }
+  .prose-article a { @apply underline underline-offset-4 text-accent; }
+  .prose-article blockquote { @apply border-l-4 border-accent pl-6 italic my-6 text-ink/75; }
+  .prose-article code { @apply bg-fog px-1.5 py-0.5 text-sm; }
+  .prose-article pre { @apply bg-ink text-bone p-6 overflow-x-auto my-6; }
+  .prose-article pre code { @apply bg-transparent text-bone p-0; }
+  .prose-article img { @apply my-6 w-full; }
+</style>

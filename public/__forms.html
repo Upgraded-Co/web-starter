@@ -1,0 +1,49 @@
+<!--
+  This file exists so Netlify's build bot can detect form names and fields
+  at deploy time. It is not linked from anywhere on the live site.
+  Keep fields here in sync with the forms in src/pages/.
+-->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" /><title>Forms (registration)</title></head>
+<body>
+
+  <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+    <input type="text" name="first-name" />
+    <input type="text" name="last-name" />
+    <input type="email" name="email" />
+    <input type="tel" name="phone" />
+    <input type="text" name="business" />
+    <select name="interest"><option>A new website build</option></select>
+    <textarea name="message"></textarea>
+    <input type="checkbox" name="consent" />
+    <input name="bot-field" />
+  </form>
+
+  <form name="project-estimate" netlify netlify-honeypot="bot-field" hidden>
+    <input type="radio" name="project-type" value="new-website" />
+    <select name="page-count"><option>1 to 5 pages</option></select>
+    <textarea name="features"></textarea>
+    <input type="text" name="timeline" />
+    <select name="budget"><option>Under $5,000</option></select>
+    <input type="text" name="name" />
+    <input type="text" name="business" />
+    <input type="email" name="email" />
+    <textarea name="notes"></textarea>
+    <input name="bot-field" />
+  </form>
+
+  <form name="trade-estimate" netlify netlify-honeypot="bot-field" hidden>
+    <input type="text" name="name" />
+    <input type="text" name="business" />
+    <input type="email" name="email" />
+    <input type="tel" name="phone" />
+    <input type="text" name="trade" />
+    <input type="text" name="area" />
+    <input type="checkbox" name="needs" value="new-site" />
+    <textarea name="notes"></textarea>
+    <input name="bot-field" />
+  </form>
+
+</body>
+</html>

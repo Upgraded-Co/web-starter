@@ -1,0 +1,72 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Section from '@/components/Section.astro';
+import CTASection from '@/components/CTASection.astro';
+import { site } from '@/data/site';
+
+const title = `FAQ | ${site.name}`;
+const description = `Answers to the questions clients most often ask ${site.name}.`;
+
+// Edit, add, or remove FAQ entries. JSON-LD structured data is generated
+// automatically from this array so search engines can show rich results.
+const faqs = [
+  {
+    q: 'An example question that a client might ask.',
+    a: 'A clear, specific answer. Two or three sentences is usually the sweet spot. Keep the tone consistent across answers.',
+  },
+  {
+    q: 'A second common question.',
+    a: 'An honest answer. Don’t over-promise. This section is a trust-builder, so accuracy beats marketing polish.',
+  },
+  {
+    q: 'A third question, perhaps about timelines.',
+    a: 'A realistic answer that sets expectations. Concrete numbers work well here.',
+  },
+  {
+    q: 'A fourth question, perhaps about pricing.',
+    a: 'A straightforward answer. If prices vary, describe the starting point and what causes them to move.',
+  },
+  {
+    q: 'A fifth question, perhaps about ownership or handover.',
+    a: 'A reassuring answer that explains what the client walks away with.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<Layout title={title} description={description} structuredData={faqSchema}>
+  <Section tone="bg">
+    <div class="max-w-3xl">
+      <p class="eyebrow mb-4">FAQ</p>
+      <h1>Straight answers to common questions.</h1>
+      <p class="mt-6 text-lg text-ink/80">
+        The questions we get asked most often, answered honestly.
+      </p>
+    </div>
+  </Section>
+
+  <Section tone="surface">
+    <div class="max-w-3xl mx-auto space-y-4">
+      {faqs.map((f) => (
+        <details class="bg-surface p-6 md:p-8 group">
+          <summary class="flex items-center justify-between cursor-pointer list-none">
+            <h2 class="text-lg md:text-xl font-semibold m-0">{f.q}</h2>
+            <span class="ml-4 text-accent text-2xl leading-none group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-4 text-ink/80">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </Section>
+
+  <CTASection tone="invert" heading="Still have questions?" body="Send us a note and we’ll reply with a real answer." />
+</Layout>

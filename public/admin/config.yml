@@ -1,0 +1,42 @@
+# Decap CMS config.
+#
+# Swap `site_url`, `display_url`, and `logo_url` to the production domain
+# once it's set up. Update the default author to match the studio.
+
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+publish_mode: editorial_workflow
+
+site_url: https://www.example.com
+display_url: https://www.example.com
+logo_url: https://www.example.com/favicon.png
+
+collections:
+  - name: "blog"
+    label: "Blog"
+    folder: "src/content/blog"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    editor:
+      preview: false
+    fields:
+      - { name: "title", label: "Title", widget: "string" }
+      - { name: "description", label: "Short description", widget: "text" }
+      - { name: "publishDate", label: "Publish date", widget: "datetime" }
+      - { name: "updatedDate", label: "Updated date", widget: "datetime", required: false }
+      - { name: "author", label: "Author", widget: "string", default: "Author Name" }
+      - name: "tags"
+        label: "Tags"
+        widget: "list"
+        required: false
+        default: []
+      - { name: "coverImage", label: "Cover image", widget: "image", required: false }
+      - { name: "draft", label: "Draft", widget: "boolean", default: false }
+      - { name: "body", label: "Body", widget: "markdown" }

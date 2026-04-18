@@ -1,0 +1,171 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Section from '@/components/Section.astro';
+import ServiceCard from '@/components/ServiceCard.astro';
+import Testimonial from '@/components/Testimonial.astro';
+import CTASection from '@/components/CTASection.astro';
+import { site } from '@/data/site';
+import { services } from '@/data/services';
+
+const title = `${site.name}: ${site.tagline}`;
+const description = site.description;
+---
+
+<Layout title={title} description={description}>
+  <section class="bg-bg">
+    <div class="container-x pt-16 md:pt-24 lg:pt-32 pb-20 md:pb-28 lg:pb-32">
+      <div class="grid lg:grid-cols-12 gap-10 items-end">
+        <div class="lg:col-span-8">
+          <p class="eyebrow mb-5">A short pre-heading sets the tone.</p>
+          <h1 class="max-w-4xl">
+            Your main promise in one clear sentence. Rewrite this for every client.
+          </h1>
+          <p class="mt-6 max-w-2xl text-lg md:text-xl text-ink/80">
+            A supporting sentence that tells the visitor what you do and who you do it for.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="/services" class="btn-primary">See services</a>
+            <a href="/contact-us" class="btn-secondary">Book a call</a>
+          </div>
+        </div>
+        <div class="lg:col-span-4 text-sm text-muted">
+          <p>Based in {site.address.suburb}. Working with clients across {site.areaServed.join(', ')}.</p>
+          <p class="mt-3">A short second line about who you work with best.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Section tone="surface">
+    <div class="grid md:grid-cols-12 gap-10 md:gap-16">
+      <div class="md:col-span-5">
+        <p class="eyebrow mb-4">The {site.name} story</p>
+        <h2>One sentence that captures what the studio stands for and who it serves.</h2>
+        <a href="/about" class="btn-secondary mt-8">About {site.name}</a>
+      </div>
+      <div class="md:col-span-7 prose-u">
+        <p>A short paragraph about the founder or team. Origin, motivation, and the problem the studio set out to solve.</p>
+        <p>A second paragraph on approach and philosophy. Keep it specific. Avoid generic claims like "passionate" or "we care about quality".</p>
+        <p>A third paragraph on outcome. What changes for the client after working with you?</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="bg">
+    <div class="max-w-3xl">
+      <h2>Who we work with.</h2>
+      <a href="/services" class="inline-block mt-4 underline underline-offset-4 text-accent">See services</a>
+    </div>
+    <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <article class="bg-surface border border-mist p-8">
+        <h3 class="text-xl">Audience one</h3>
+        <p class="mt-3 text-ink/80">A sentence describing this audience and what the studio does for them.</p>
+      </article>
+      <article class="bg-surface border border-mist p-8">
+        <h3 class="text-xl">Audience two</h3>
+        <p class="mt-3 text-ink/80">A sentence describing this audience and what the studio does for them.</p>
+      </article>
+      <article class="bg-surface border border-mist p-8">
+        <h3 class="text-xl">Audience three</h3>
+        <p class="mt-3 text-ink/80">A sentence describing this audience and what the studio does for them.</p>
+      </article>
+      <article class="bg-surface border border-mist p-8">
+        <h3 class="text-xl">Audience four</h3>
+        <p class="mt-3 text-ink/80">A sentence describing this audience and what the studio does for them.</p>
+      </article>
+      <article class="bg-surface border border-mist p-8">
+        <h3 class="text-xl">Audience five</h3>
+        <p class="mt-3 text-ink/80">A sentence describing this audience and what the studio does for them.</p>
+      </article>
+      <article class="bg-invert-bg text-invert-ink p-8 flex flex-col justify-between">
+        <p class="text-invert-ink/85">A closing tile that invites visitors outside the listed audiences to get in touch anyway.</p>
+        <a href="/contact-us" class="mt-4 font-button uppercase tracking-wider text-xs text-accent no-underline">Work with us</a>
+      </article>
+    </div>
+  </Section>
+
+  <Section tone="surface">
+    <div class="grid lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <h2>Why work with {site.name}?</h2>
+        <div class="mt-6 prose-u">
+          <p>Two or three sentences explaining what makes the studio different. Be specific. Use concrete nouns, not adjectives.</p>
+          <p>A second paragraph with a proof point or example if you have one.</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="bg-surface p-6"><p class="text-sm font-semibold">Value one</p></div>
+        <div class="bg-surface p-6"><p class="text-sm font-semibold">Value two</p></div>
+        <div class="bg-surface p-6"><p class="text-sm font-semibold">Value three</p></div>
+        <div class="bg-surface p-6"><p class="text-sm font-semibold">Value four</p></div>
+        <div class="bg-surface p-6 col-span-2"><p class="text-sm font-semibold">A wider claim that rounds out the grid.</p></div>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="bg">
+    <div class="text-center max-w-3xl mx-auto">
+      <h2>How we work with you.</h2>
+    </div>
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+      <article class="bg-surface border border-mist p-8">
+        <p class="eyebrow">Phase 1</p>
+        <h3 class="mt-2 text-xl">Discover.</h3>
+        <p class="mt-3 text-ink/80">A short paragraph on how the first phase of the engagement works. What happens, what the client provides, what they walk away with.</p>
+      </article>
+      <article class="bg-surface border border-mist p-8">
+        <p class="eyebrow">Phase 2</p>
+        <h3 class="mt-2 text-xl">Build.</h3>
+        <p class="mt-3 text-ink/80">A short paragraph on the middle phase. Keep it concrete and tied to deliverables.</p>
+      </article>
+      <article class="bg-surface border border-mist p-8">
+        <p class="eyebrow">Phase 3</p>
+        <h3 class="mt-2 text-xl">Support.</h3>
+        <p class="mt-3 text-ink/80">A short paragraph on the ongoing phase, or the handover if you don’t offer ongoing support.</p>
+      </article>
+    </div>
+    <div class="mt-10 text-center">
+      <a href="/project-estimate" class="btn-primary">Get a quote</a>
+    </div>
+  </Section>
+
+  <Section tone="surface-alt">
+    <div class="text-center max-w-3xl mx-auto">
+      <h2>A few words from our clients.</h2>
+      <p class="mt-4 text-lg text-ink/75">
+        Real quotes from real clients. Swap the placeholders in site.ts for your own.
+      </p>
+    </div>
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+      {site.testimonials.map((t) => (
+        <Testimonial quote={t.quote} name={t.name} role={t.role} company={t.company} />
+      ))}
+    </div>
+  </Section>
+
+  <Section tone="surface">
+    <div class="max-w-3xl">
+      <h2>Services</h2>
+      <p class="mt-6 text-lg text-ink/80">
+        A short intro to the services section. Describe the shape of the offering: what’s included, how it’s structured, and what outcome the client can expect.
+      </p>
+    </div>
+    <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {services.map((s) => <ServiceCard service={s} />)}
+    </div>
+    <div class="mt-10">
+      <a href="/services" class="btn-secondary">Explore all services</a>
+    </div>
+  </Section>
+
+  <CTASection
+    tone="invert"
+    eyebrow="Start here"
+    heading="A closing call-to-action headline that sums up the offer."
+    body="One or two sentences that reinforce the promise and invite the visitor to take the next step."
+    primaryLabel="Get a quote"
+    primaryHref="/project-estimate"
+    secondaryLabel="Contact us"
+    secondaryHref="/contact-us"
+  />
+</Layout>

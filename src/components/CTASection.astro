@@ -1,0 +1,43 @@
+---
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  body?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  tone?: 'bg' | 'invert' | 'surface' | 'surface-alt';
+}
+
+const {
+  eyebrow = 'Start Here',
+  heading,
+  body,
+  primaryLabel = 'Get an estimate',
+  primaryHref = '/project-estimate',
+  secondaryLabel = 'Contact us',
+  secondaryHref = '/contact-us',
+  tone = 'bg',
+} = Astro.props;
+
+const toneClass = {
+  bg: 'bg-bg text-ink',
+  invert: 'bg-invert-bg text-invert-ink',
+  surface: 'bg-surface text-ink',
+  'surface-alt': 'bg-surface-alt text-ink',
+}[tone];
+const isDark = tone === 'invert';
+---
+
+<section class:list={[toneClass, 'section']}>
+  <div class="container-x text-center">
+    <p class:list={['eyebrow mb-4', isDark && 'text-invert-ink/60']}>{eyebrow}</p>
+    <h2 class:list={[isDark && 'text-invert-ink']}>{heading}</h2>
+    {body && <p class:list={['mt-4 max-w-2xl mx-auto text-lg', isDark ? 'text-invert-ink/80' : 'text-ink/80']}>{body}</p>}
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <a href={primaryHref} class={isDark ? 'btn-ghost' : 'btn-primary'}>{primaryLabel}</a>
+      <a href={secondaryHref} class={isDark ? 'btn-ghost' : 'btn-secondary'}>{secondaryLabel}</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,24 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Section from '@/components/Section.astro';
+import { site } from '@/data/site';
+
+const title = `Thanks, we received your message | ${site.name}`;
+const description = 'Thanks for reaching out. We will be in touch within one business day.';
+---
+
+<Layout title={title} description={description} noindex>
+  <Section tone="bg">
+    <div class="max-w-2xl mx-auto text-center py-10">
+      <p class="eyebrow mb-4">Received</p>
+      <h1>Thanks, we\u2019ll be in touch.</h1>
+      <p class="mt-6 text-lg text-ink/80">
+        Your message has landed safely. We reply to every enquiry within one business day with a clear next step.
+      </p>
+      <div class="mt-10 flex flex-wrap justify-center gap-4">
+        <a href="/" class="btn-primary">Back to home</a>
+        <a href="/services" class="btn-secondary">Explore services</a>
+      </div>
+    </div>
+  </Section>
+</Layout>

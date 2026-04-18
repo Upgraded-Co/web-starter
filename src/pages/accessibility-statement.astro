@@ -1,0 +1,47 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Section from '@/components/Section.astro';
+import { site } from '@/data/site';
+
+const title = `Accessibility Statement | ${site.name}`;
+const description = `Our commitment to making the ${site.name} website usable for everyone, and how to get in touch if something is not working for you.`;
+const updated = 'Month Year';
+---
+
+<Layout title={title} description={description}>
+  <Section tone="bg">
+    <div class="max-w-3xl">
+      <p class="eyebrow mb-4">Accessibility</p>
+      <h1>Accessibility Statement</h1>
+      <p class="mt-4 text-muted">Last updated: {updated}</p>
+
+      <div class="mt-10 space-y-8 text-ink/85">
+        <section>
+          <h2 class="text-2xl mb-3">Our commitment</h2>
+          <p>{site.name} is committed to making this website accessible to as many people as possible, including people with disabilities. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at Level AA across all pages we control.</p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl mb-3">What we have done</h2>
+          <ul class="list-disc pl-6 space-y-2">
+            <li>Used semantic HTML and meaningful heading structures so pages are navigable with a keyboard and a screen reader.</li>
+            <li>Ensured sufficient colour contrast between text and background.</li>
+            <li>Added descriptive alt text to imagery that carries meaning.</li>
+            <li>Made navigation reachable by keyboard and provided a skip-to-content link.</li>
+            <li>Tested core pages with modern assistive technology and fixed issues we found.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-2xl mb-3">Known limitations</h2>
+          <p>Some third-party tools we embed, and some older content we are still porting, may not fully meet our accessibility goals. We are working to bring these in line.</p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl mb-3">Tell us when we fall short</h2>
+          <p>If you run into a barrier on this site, we want to hear from you. Email <a href={`mailto:${site.email}`} class="underline">{site.email}</a> or phone <a href={`tel:${site.phone.replace(/\s/g, '')}`} class="underline">{site.phone}</a> and describe the problem. We will respond within five business days and work with you to resolve it.</p>
+        </section>
+      </div>
+    </div>
+  </Section>
+</Layout>

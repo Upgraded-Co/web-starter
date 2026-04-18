@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Theme tokens — the single source of truth for visual design.
+ *
+ * :root holds the default Editorial preset. Other presets override via
+ * [data-theme="slug"] selectors. The playground at /playground sets the
+ * data-theme attribute at runtime to swap presets live.
+ *
+ * To add a new preset: copy editorial.mjs in src/data/themes/, change the
+ * values, then mirror them as a new [data-theme="your-slug"] block below.
+ * Also register the preset in src/data/theme.mjs so the playground finds it.
+ */
+
+:root {
+  /* Colours stored as space-separated RGB triples so Tailwind can compose
+     them with / alpha-value (e.g. text-ink/80). */
+  --color-bg: 250 250 248;
+  --color-surface: 240 240 240;
+  --color-surface-alt: 229 229 227;
+  --color-ink: 31 31 31;
+  --color-ink-muted: 94 94 94;
+  --color-accent: 107 127 106;
+  --color-accent-ink: 250 250 248;
+  --color-border: 229 229 227;
+  --color-invert-bg: 31 31 31;
+  --color-invert-ink: 250 250 248;
+
+  /* Fonts */
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: "DM Sans", system-ui, sans-serif;
+  --font-button: Montserrat, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-pill: 9999px;
+
+  /* Layout */
+  --container: 1240px;
+  --prose-width: 65ch;
+  --section-spacing: 6rem;
+}
+
+[data-theme="warm"] {
+  --color-bg: 253 249 243;
+  --color-surface: 247 239 224;
+  --color-surface-alt: 235 222 197;
+  --color-ink: 42 32 28;
+  --color-ink-muted: 110 92 80;
+  --color-accent: 196 101 60;
+  --color-accent-ink: 253 249 243;
+  --color-border: 224 210 185;
+  --color-invert-bg: 42 32 28;
+  --color-invert-ink: 253 249 243;
+
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-button: Inter, system-ui, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  --container: 1200px;
+  --prose-width: 62ch;
+}
+
+[data-theme="dark-tech"] {
+  --color-bg: 10 10 12;
+  --color-surface: 22 22 26;
+  --color-surface-alt: 34 34 40;
+  --color-ink: 240 240 242;
+  --color-ink-muted: 150 150 158;
+  --color-accent: 98 182 255;
+  --color-accent-ink: 10 10 12;
+  --color-border: 40 40 48;
+  --color-invert-bg: 240 240 242;
+  --color-invert-ink: 10 10 12;
+
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-button: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  --container: 1280px;
+  --prose-width: 62ch;
+  --section-spacing: 7rem;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-ink font-sans text-base leading-relaxed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-semibold tracking-tight text-ink;
+  }
+
+  h1 { @apply text-4xl md:text-5xl lg:text-6xl leading-[1.05]; }
+  h2 { @apply text-3xl md:text-4xl lg:text-5xl leading-tight; }
+  h3 { @apply text-2xl md:text-3xl leading-snug; }
+  h4 { @apply text-xl md:text-2xl leading-snug; }
+  h5 { @apply text-lg font-semibold; }
+
+  p {
+    color: rgb(var(--color-ink) / 0.85);
+  }
+
+  a {
+    color: rgb(var(--color-ink));
+    @apply underline-offset-4 transition-colors;
+  }
+
+  a:hover {
+    color: rgb(var(--color-accent));
+  }
+
+  ::selection {
+    background-color: rgb(var(--color-accent) / 0.3);
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-container px-5 md:px-8;
+  }
+
+  .eyebrow {
+    @apply font-button uppercase tracking-[0.14em] text-xs text-muted;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center font-button uppercase tracking-wider text-sm px-6 py-3 border transition-all duration-200 no-underline;
+    border-radius: var(--radius-md);
+  }
+
+  .btn-primary {
+    @apply btn bg-ink text-bone border-ink hover:bg-accent hover:border-accent hover:text-accent-ink;
+  }
+
+  .btn-secondary {
+    @apply btn bg-transparent text-ink border-ink hover:bg-ink hover:text-bone;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-bone border-bone hover:bg-bone hover:text-ink;
+  }
+
+  .section {
+    @apply py-16 md:py-24 lg:py-section;
+  }
+
+  .prose-u p + p { @apply mt-4; }
+  .prose-u p {
+    @apply text-lg md:text-xl leading-relaxed;
+    color: rgb(var(--color-ink) / 0.8);
+  }
+}
